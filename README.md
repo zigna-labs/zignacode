@@ -28,9 +28,12 @@ zignacode turns one commander agent (Claude Code, Codex, OpenCode, …) into a t
 - **Real parallelism, zero collisions** — every sub-agent gets its own worktree and branch. No file-write conflicts, no build locks, no half-finished edits in your working copy.
 - **Plan → dispatch → verify → merge** — tasks run as a dependency graph. A step with a `[verify: …]` command is merged only after the command passes; a reviewer step starts only after the steps it depends on are merged.
 - **Live dashboard** — a DAG view and per-agent cards show who is working, waiting, blocked, or done, with diffs one click away.
-- **Your tools, untouched** — zignacode does not write hooks, MCP servers, or settings into your global tool configuration (`~/.claude.json`, `~/.codex/`, …). Integration is attached only to agents launched from inside zignacode.
+- **Your tools, untouched** — zignacode does not write hooks, MCP servers, or settings into your global tool configuration (`~/.claude.json`, `~/.codex/`, …). Integration is attached only to agents launched from inside zignacode. The one exception is *Settings → Basic → Desktop apps*: only when you press **Connect** does zignacode run the tool's own command (`claude mcp add`, `codex mcp add`, `agy mcp add`) to register its MCP server, and **Disconnect** removes it.
 - **Terminals that survive** — close the window and your terminals (and the agents running in them) keep going. Reopen and you are back where you left off. If a restart stops them, you can choose to resume the Claude Code conversation the next time you start (other tools, once the tool supports it).
 - **Bring your own agents** — works with the agent CLIs you already use, signed in the way you already sign in to them.
+- **Dispatch from your desktop app** — connect the Claude Code, Codex or Antigravity desktop app over MCP, and start and follow sub-agents from a normal conversation there.
+- **Worktrees, branches and Git in one window** — add, open and delete your own worktrees from the folder list, and stage, commit, pull and push from the Git panel in the Changes pane.
+- **A fast native window** — from 0.5.0 the desktop app is built in Rust and opens much sooner than before.
 ## Parallel only when it pays off
 
 Running more agents is not the same as getting done sooner. Every sub-agent costs start-up time, tokens, and a merge — so zignacode lets you decide how much to delegate, and pushes back when splitting does not help.
@@ -104,6 +107,7 @@ See the [mobile view guide](docs/mobile-view.md) for the one-time setup.
 - Windows only.
 - The installer is unsigned (see *Install*).
 - Upgrading over an older beta can leave unused files in the install folder; they are harmless.
+- A few small settings screens of the new Rust window are still being filled in.
 
 ## Feedback
 
